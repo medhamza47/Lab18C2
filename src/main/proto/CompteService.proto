@@ -1,0 +1,14 @@
+syntax = "proto3";
+package banque;
+option java_package = "com.example.grpc";
+option java_multiple_files = true;
+service CompteService {
+ rpc GetCompte(CompteId) returns (CompteResponse);
+ rpc CreateCompte(CreateCompteRequest) returns (CompteResponse);
+ rpc UpdateCompte(UpdateCompteRequest) returns (CompteResponse);
+}
+message CompteId { int64 id = 1; }
+message CreateCompteRequest { double solde = 1; string type = 2; }
+message UpdateCompteRequest { int64 id = 1; double solde = 2; }
+message CompteResponse { int64 id = 1; double solde = 2; string type = 3; string dateCreation = 4; }
+
